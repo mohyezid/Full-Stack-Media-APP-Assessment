@@ -2,38 +2,38 @@
 
 A full-stack media management application built with Flutter (mobile) and Django (backend), featuring user authentication, media upload/download, and real-time progress tracking.
 
-## 🚀 Features
+## Features
 
-### 🔐 Authentication & User Management
+### Authentication & User Management
 - **User Registration & Login**: Secure JWT-based authentication
 - **Profile Management**: Update profile pictures
 - **Session Management**: Automatic token refresh and logout on expiration
 - **Secure Storage**: Encrypted storage for sensitive data
 
-### 📱 Media Management
+### Media Management
 - **Multi-Format Support**: Images (JPG, PNG, GIF), Videos (MP4, WebM, MOV), Audio (MP3, M4A, WAV)
 - **File Upload**: gallery picker, camera capture
 - **Real-time Progress**: Live upload progress with percentage tracking
 - **Media Grid**: Responsive grid layout with search and filtering
 - **File Size Limits**: Configurable limits (currently 10MB for all types)
 
-### 🎥 Media Playback
+### Media Playback
 - **Image Viewer**: Full-screen photo viewing with zoom capabilities
 - **Video Player**: Native video playback with custom controls
 - **Audio Player**: Audio playback  
 - **Thumbnail Generation**: Automatic video thumbnails for grid display
 
-### 📱 Mobile Features
+### Mobile Features
 - **Cross-Platform**: iOS and Android support
 - **Permissions**: Camera, microphone, and storage access
 - **Offline Support**: Local caching and offline media access
 
-### 🏗️ Architecture
+### Architecture
 - **Clean Architecture**: Separation of concerns with BLoC pattern
 - **State Management**: Flutter BLoC for reactive UI updates
 - **Error Handling**: Comprehensive error handling and user feedback
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Frontend (Flutter)
 - **Framework**: Flutter 3.7+
@@ -50,7 +50,7 @@ A full-stack media management application built with Flutter (mobile) and Django
 - **File Storage**: Local file system 
 - **Middleware**: Custom video streaming support
 
-## 📋 Prerequisites
+## Prerequisites
 
 - **Flutter SDK**: 3.7.0 or higher
 - **Dart SDK**: 3.0.0 or higher
@@ -58,7 +58,7 @@ A full-stack media management application built with Flutter (mobile) and Django
 - **Docker**: For containerized development
 - **Git**: Version control
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Clone the Repository
 ```bash
@@ -152,9 +152,9 @@ flutter build ios --release
 ```
 
  
-## 📸 Screenshots & Demo
+## Screenshots & Demo
 
-### 📱 App Screenshots
+### App Screenshots
 
 #### Authentication & User Management
 <div align="center">
@@ -185,12 +185,12 @@ flutter build ios --release
 - **Search & Filter**: Easy media discovery and organization
 - **Real-time Updates**: Live progress tracking and status updates  
 
-### 🎥 Demo & Documentation
+### Demo & Documentation
 
-**📚 API Documentation**: [Flutter Django Server Documentation](https://flutter-django-server-documentation.netlify.app/)
+** API Documentation**: [Flutter Django Server Documentation](https://flutter-django-server-documentation.netlify.app/)
 Complete API documentation for authentication and media management services.
 
-**🎬 App Walkthrough Video**: [Awesome Screenshot Demo](https://www.awesomescreenshot.com/video/43728829?key=78b5acc606adc2d0d4f17ab7235c8cd0)
+** App Walkthrough Video**: [Awesome Screenshot Demo](https://www.awesomescreenshot.com/video/43728829?key=78b5acc606adc2d0d4f17ab7235c8cd0)
 Video demonstration showcasing the app's features and user interface.
 
 **Best**
