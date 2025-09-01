@@ -156,29 +156,25 @@ flutter build ios --release
 
 ### 📱 App Screenshots
 
-#### Home Screen
-<img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/home.png" width="300" alt="Home Screen">
+#### Authentication & User Management
+<div align="center">
+  <img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/login.png" width="250" alt="Login Screen">
+  <img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/signup.png" width="250" alt="Registration Screen">
+  <img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/sidebarpp.png" width="250" alt="Profile Screen">
+</div>
 
-#### Login Screen
-<img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/login.png" width="300" alt="Login Screen">
+#### Main App Interface
+<div align="center">
+  <img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/home.png" width="250" alt="Home Screen">
+  <img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/upload.png" width="250" alt="Media Upload">
+</div>
 
-#### Registration Screen
-<img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/signup.png" width="300" alt="Registration Screen">
-
-#### Profile Screen
-<img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/sidebarpp.png" width="300" alt="Profile Screen">
-
-#### Media Upload
-<img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/upload.png" width="300" alt="Media Upload">
-
-#### Media Viewer
-<img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/photview.png" width="300" alt="Media Viewer">
-
-#### Video Player
-<img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/videoplayer.png" width="300" alt="Video Player">
-
-#### Recording Screen
-<img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/recording.png" width="300" alt="Recording Screen">
+#### Media Viewing & Playback
+<div align="center">
+  <img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/photview.png" width="250" alt="Media Viewer">
+  <img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/videoplayer.png" width="250" alt="Video Player">
+  <img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/recording.png" width="250" alt="Recording Screen">
+</div>
 
 **Features showcased across screens:**
 - **Authentication**: Secure login and registration flows
