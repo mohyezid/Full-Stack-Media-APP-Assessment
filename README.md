@@ -157,28 +157,28 @@ flutter build ios --release
 ### 📱 App Screenshots
 
 #### Home Screen
-![Home Screen](https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/home.png)
+<img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/home.png" width="300" alt="Home Screen">
 
 #### Login Screen
-![Login Screen](https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/login.png)
+<img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/login.png" width="300" alt="Login Screen">
 
 #### Registration Screen
-![Registration Screen](https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/register.png)
+<img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/signup.png" width="300" alt="Registration Screen">
 
 #### Profile Screen
-![Profile Screen](https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/profile.png)
+<img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/sidebarpp.png" width="300" alt="Profile Screen">
 
 #### Media Upload
-![Media Upload](https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/upload.png)
-
-#### Media Grid
-![Media Grid](https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/grid.png)
+<img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/upload.png" width="300" alt="Media Upload">
 
 #### Media Viewer
-![Media Viewer](https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/viewer.png)
+<img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/photview.png" width="300" alt="Media Viewer">
 
-#### Settings Screen
-![Settings Screen](https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/settings.png)
+#### Video Player
+<img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/videoplayer.png" width="300" alt="Video Player">
+
+#### Recording Screen
+<img src="https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/recording.png" width="300" alt="Recording Screen">
 
 **Features showcased across screens:**
 - **Authentication**: Secure login and registration flows
