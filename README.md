@@ -1,4 +1,4 @@
-# Flutter Django Media Starter
+# Flutter Django Media Assessment 
 
 A full-stack media management application built with Flutter (mobile) and Django (backend), featuring user authentication, media upload/download, and real-time progress tracking.
 
