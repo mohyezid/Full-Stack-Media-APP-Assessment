@@ -67,7 +67,7 @@ cd flutter-django-media-starter
 
 ### 2. Docker Setup (Recommended)
 ```bash
-docker-compose up --build
+docker compose up --build
 ```
 
 ### 3. Backend Setup for LOCAL RUN
@@ -92,6 +92,7 @@ export DATABASE_URL="sqlite:///db.sqlite3" && python manage.py runserver 0.0.0.0
 ```bash
 cd mobile
 flutter pub get
+flutter packages pub run build_runner build
 flutter run
 ```
 
@@ -154,16 +155,39 @@ flutter build ios --release
 ## 📸 Screenshots & Demo
 
 ### 📱 App Screenshots
-<!-- TODO: Add app screenshots here after pushing to repository -->
-- **Login Screen**: Clean login interface with email/password
-- **Registration Screen**: User registration form  
-- **Home Grid**: Media files displayed in responsive grid
-- **Upload Progress**: Real-time upload progress indicator
-- **Media Viewer**: Full-screen media viewing experience
-- **Profile Management**: User profile and avatar management
-- **Camera Integration**: Direct camera access for media capture
-- **Gallery Picker**: Easy media selection from device
-- **Audio Recording**: Voice recording  
+
+#### Home Screen
+![Home Screen](https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/home.png)
+
+#### Login Screen
+![Login Screen](https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/login.png)
+
+#### Registration Screen
+![Registration Screen](https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/register.png)
+
+#### Profile Screen
+![Profile Screen](https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/profile.png)
+
+#### Media Upload
+![Media Upload](https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/upload.png)
+
+#### Media Grid
+![Media Grid](https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/grid.png)
+
+#### Media Viewer
+![Media Viewer](https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/viewer.png)
+
+#### Settings Screen
+![Settings Screen](https://raw.githubusercontent.com/mohyezid/Full-Stack-Media-APP-Assessment/refs/heads/main/screenshot/settings.png)
+
+**Features showcased across screens:**
+- **Authentication**: Secure login and registration flows
+- **Media Management**: Upload, view, and organize media files
+- **User Profile**: Personal information and avatar management
+- **Responsive Design**: Adaptive layouts for different screen sizes
+- **Modern UI**: Clean Material Design 3 interface with smooth animations
+- **Search & Filter**: Easy media discovery and organization
+- **Real-time Updates**: Live progress tracking and status updates  
 
 ### 🎥 Demo & Documentation
 
