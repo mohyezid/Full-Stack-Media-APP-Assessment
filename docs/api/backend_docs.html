@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Server API Documentation</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 8px 8px 0 0; }
+        .header h1 { margin: 0; font-size: 2.5em; }
+        .header p { margin: 10px 0 0 0; opacity: 0.9; }
+        .content { padding: 30px; }
+        .endpoint { margin-bottom: 30px; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; }
+        .endpoint-header { padding: 15px 20px; background: #f8f9fa; border-bottom: 1px solid #e0e0e0; }
+        .method { display: inline-block; padding: 5px 12px; border-radius: 4px; color: white; font-weight: bold; font-size: 0.9em; margin-right: 10px; }
+        .method.post { background: #28a745; }
+        .method.get { background: #007bff; }
+        .method.put { background: #ffc107; color: #212529; }
+        .method.delete { background: #dc3545; }
+        .endpoint-url { font-family: monospace; font-size: 1.1em; color: #333; }
+        .endpoint-body { padding: 20px; }
+        .description { margin-bottom: 15px; color: #666; }
+        .section { margin-bottom: 20px; }
+        .section h3 { color: #333; border-bottom: 2px solid #007bff; padding-bottom: 5px; margin-bottom: 15px; }
+        .code-block { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 4px; padding: 15px; margin: 10px 0; font-family: monospace; font-size: 0.9em; overflow-x: auto; }
+        .example { background: #e8f5e8; border-left: 4px solid #28a745; padding: 15px; margin: 10px 0; }
+        .response { background: #e8f4fd; border-left: 4px solid #007bff; padding: 15px; margin: 10px 0; }
+        .field { margin-bottom: 10px; }
+        .field-name { font-weight: bold; color: #333; }
+        .field-type { color: #666; font-size: 0.9em; }
+        .field-required { color: #dc3545; font-size: 0.8em; }
+        .field-optional { color: #28a745; font-size: 0.8em; }
+        .tabs { display: flex; border-bottom: 1px solid #dee2e6; margin-bottom: 20px; }
+        .tab { padding: 10px 20px; cursor: pointer; border-bottom: 2px solid transparent; }
+        .tab.active { border-bottom-color: #007bff; color: #007bff; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .auth-note { background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 4px; padding: 15px; margin: 20px 0; }
+        .auth-note strong { color: #856404; }
+        .file-types { background: #e8f4fd; border: 1px solid #bee5eb; border-radius: 4px; padding: 15px; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📁 Backend Server API</h1>
+            <p>Media upload and management API for the Flutter Django Media Starter</p>
+        </div>
+        
+        <div class="content">
+            <div class="auth-note">
+                <strong>🔑 Authentication:</strong> All endpoints require JWT authentication. Include the token in the Authorization header: <code>Authorization: Bearer YOUR_JWT_TOKEN</code>
+            </div>
+
+            <div class="file-types">
+                <strong>📁 Supported File Types:</strong>
+                <ul>
+                    <li><strong>Images:</strong> JPEG, PNG, GIF, WebP</li>
+                    <li><strong>Audio:</strong> MP3, WAV, OGG, M4A, FLAC</li>
+                    <li><strong>Video:</strong> MP4, WebM, AVI, MOV, MKV</li>
+                </ul>
+                <strong>📏 Max file size:</strong> 10MB per file
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-header">
+                    <span class="method post">POST</span>
+                    <span class="endpoint-url">/api/media/upload/</span>
+                </div>
+                <div class="endpoint-body">
+                    <div class="description">
+                        Upload a media file (image, audio, or video). Returns file metadata and URL.
+                    </div>
+                    
+                    <div class="tabs">
+                        <div class="tab active" onclick="showTab(this, 'upload-request')">Request</div>
+                        <div class="tab" onclick="showTab(this, 'upload-response')">Response</div>
+                    </div>
+                    
+                    <div id="upload-request" class="tab-content active">
+                        <h3>Request Body (Multipart Form)</h3>
+                        <div class="code-block">
+Content-Type: multipart/form-data
+
+file: [file upload]
+title: "My Photo" (optional)
+description: "A beautiful sunset" (optional)
+tags: "nature,sunset" (optional)
+                        </div>
+                        <div class="section">
+                            <h3>Fields</h3>
+                            <div class="field">
+                                <span class="field-name">file</span>
+                                <span class="field-type">file</span>
+                                <span class="field-required">required</span>
+                            </div>
+                            <div class="field">
+                                <span class="field-name">title</span>
+                                <span class="field-type">string</span>
+                                <span class="field-optional">optional</span>
+                            </div>
+                            <div class="field">
+                                <span class="field-name">description</span>
+                                <span class="field-type">string</span>
+                                <span class="field-optional">optional</span>
+                            </div>
+                            <div class="field">
+                                <span class="field-name">tags</span>
+                                <span class="field-type">string (comma-separated)</span>
+                                <span class="field-optional">optional</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="upload-response" class="tab-content">
+                        <h3>Success Response (201)</h3>
+                        <div class="response">
+                            <div class="code-block">
+{
+  "success": true,
+  "message": "File uploaded successfully",
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "file_name": "sunset.jpg",
+    "file_type": "image",
+    "file_size": 2048576,
+    "file_size_mb": "2.0",
+    "file_url": "http://localhost:8001/media/2024/01/01/sunset.jpg",
+    "title": "My Photo",
+    "description": "A beautiful sunset",
+    "tags": ["nature", "sunset"],
+    "uploaded_at": "2024-01-01T12:00:00Z",
+    "user_id": "31f7d308-fcca-4526-be61-2a1412144fae"
+  }
+}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-url">/api/media/files/</span>
+                </div>
+                <div class="endpoint-body">
+                    <div class="description">
+                        List all media files for the authenticated user with pagination.
+                    </div>
+                    
+                    <div class="tabs">
+                        <div class="tab active" onclick="showTab(this, 'files-params')">Parameters</div>
+                        <div class="tab" onclick="showTab(this, 'files-response')">Response</div>
+                    </div>
+                    
+                    <div id="files-params" class="tab-content active">
+                        <h3>Query Parameters</h3>
+                        <div class="code-block">
+GET /api/media/files/?page=1&page_size=20&file_type=image&search=sunset
+                        </div>
+                        <div class="section">
+                            <h3>Parameters</h3>
+                            <div class="field">
+                                <span class="field-name">page</span>
+                                <span class="field-type">integer</span>
+                                <span class="field-optional">optional (default: 1)</span>
+                            </div>
+                            <div class="field">
+                                <span class="field-name">page_size</span>
+                                <span class="field-type">integer</span>
+                                <span class="field-optional">optional (default: 20)</span>
+                            </div>
+                            <div class="field">
+                                <span class="field-name">file_type</span>
+                                <span class="field-type">string (image|audio|video)</span>
+                                <span class="field-optional">optional</span>
+                            </div>
+                            <div class="field">
+                                <span class="field-name">search</span>
+                                <span class="field-type">string</span>
+                                <span class="field-optional">optional</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="files-response" class="tab-content">
+                        <h3>Success Response (200)</h3>
+                        <div class="response">
+                            <div class="code-block">
+{
+  "count": 5,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "file_name": "sunset.jpg",
+      "file_type": "image",
+      "file_size": 2048576,
+      "file_size_mb": "2.0",
+      "file_url": "http://localhost:8001/media/2024/01/01/sunset.jpg",
+      "title": "My Photo",
+      "description": "A beautiful sunset",
+      "tags": ["nature", "sunset"],
+      "uploaded_at": "2024-01-01T12:00:00Z"
+    }
+  ]
+}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-url">/api/media/files/{file_id}/</span>
+                </div>
+                <div class="endpoint-body">
+                    <div class="description">
+                        Get detailed information about a specific media file.
+                    </div>
+                    
+                    <div class="response">
+                        <div class="code-block">
+{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "file_name": "sunset.jpg",
+  "file_type": "image",
+  "file_size": 2048576,
+  "file_size_mb": "2.0",
+  "file_url": "http://localhost:8001/media/2024/01/01/sunset.jpg",
+  "title": "My Photo",
+  "description": "A beautiful sunset",
+  "tags": ["nature", "sunset"],
+  "uploaded_at": "2024-01-01T12:00:00Z",
+  "width": 1920,
+  "height": 1080,
+  "duration": null
+}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-header">
+                    <span class="method delete">DELETE</span>
+                    <span class="endpoint-url">/api/media/files/{file_id}/</span>
+                </div>
+                <div class="endpoint-body">
+                    <div class="description">
+                        Delete a media file. This action cannot be undone.
+                    </div>
+                    
+                    <div class="response">
+                        <div class="code-block">
+{
+  "success": true,
+  "message": "File deleted successfully"
+}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-header">
+                    <span class="method post">POST</span>
+                    <span class="endpoint-url">/api/media/collections/</span>
+                </div>
+                <div class="endpoint-body">
+                    <div class="description">
+                        Create a new media collection.
+                    </div>
+                    
+                    <div class="tabs">
+                        <div class="tab active" onclick="showTab(this, 'collection-request')">Request</div>
+                        <div class="tab" onclick="showTab(this, 'collection-response')">Response</div>
+                    </div>
+                    
+                    <div id="collection-request" class="tab-content active">
+                        <h3>Request Body</h3>
+                        <div class="code-block">
+{
+  "name": "Vacation Photos",
+  "description": "Photos from my summer vacation",
+  "is_public": false
+}
+                        </div>
+                    </div>
+                    
+                    <div id="collection-response" class="tab-content">
+                        <h3>Success Response (201)</h3>
+                        <div class="response">
+                            <div class="code-block">
+{
+  "id": "660e8400-e29b-41d4-a716-446655440001",
+  "name": "Vacation Photos",
+  "description": "Photos from my summer vacation",
+  "is_public": false,
+  "created_at": "2024-01-01T12:00:00Z",
+  "file_count": 0
+}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-url">/api/media/stats/</span>
+                </div>
+                <div class="endpoint-body">
+                    <div class="description">
+                        Get user statistics including file counts and storage usage.
+                    </div>
+                    
+                    <div class="response">
+                        <div class="code-block">
+{
+  "total_files": 15,
+  "total_size_mb": 45.2,
+  "file_types": {
+    "image": 8,
+    "audio": 4,
+    "video": 3
+  },
+  "collections_count": 3,
+  "recent_uploads": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "file_name": "sunset.jpg",
+      "file_type": "image",
+      "uploaded_at": "2024-01-01T12:00:00Z"
+    }
+  ]
+}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-header">
+                    <span class="method post">POST</span>
+                    <span class="endpoint-url">/api/media/auth/blacklist/</span>
+                </div>
+                <div class="endpoint-body">
+                    <div class="description">
+                        Blacklist the current JWT token (logout).
+                    </div>
+                    
+                    <div class="response">
+                        <div class="code-block">
+{
+  "success": true,
+  "message": "Token blacklisted successfully"
+}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-url">/health/</span>
+                </div>
+                <div class="endpoint-body">
+                    <div class="description">
+                        Health check endpoint to verify service status.
+                    </div>
+                    
+                    <div class="response">
+                        <div class="code-block">
+{
+  "status": "healthy",
+  "service": "backend_server",
+  "timestamp": "2024-01-01T00:00:00Z"
+}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabElement, tabId) {
+            // Remove active class from all tabs and contents
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Add active class to clicked tab and corresponding content
+            tabElement.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+    </script>
+</body>
+</html>

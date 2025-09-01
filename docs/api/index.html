@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flutter Django Media Starter - API Documentation</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+        .header { background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .section { margin-bottom: 30px; }
+        .section h2 { color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px; }
+        .link { display: inline-block; margin: 10px 0; padding: 10px 15px; background: #007bff; color: white; text-decoration: none; border-radius: 5px; }
+        .link:hover { background: #0056b3; }
+        .description { background: #e9ecef; padding: 15px; border-radius: 5px; margin: 10px 0; }
+        .endpoint { background: #f8f9fa; padding: 10px; border-left: 4px solid #28a745; margin: 5px 0; }
+        .method { font-weight: bold; color: #007bff; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 Flutter Django Media Starter - API Documentation</h1>
+        <p>Complete API documentation for the authentication and media management services.</p>
+    </div>
+
+    <div class="section">
+        <h2>📚 Available Documentation</h2>
+        <div class="description">
+            <p><strong>Auth Server:</strong> User registration, login, and authentication endpoints</p>
+            <p><strong>Backend Server:</strong> Media file upload, management, and collections</p>
+        </div>
+        
+        <a href="auth_docs.html" class="link">📖 Auth Server API Documentation</a>
+        <a href="backend_docs.html" class="link">📖 Backend Server API Documentation</a>
+    </div>
+
+   
+
+    <div class="section">
+        <h2>🔑 Authentication</h2>
+        <div class="description">
+            <p>All API endpoints require JWT authentication except for registration and login.</p>
+            <p><strong>Header:</strong> <code>Authorization: Bearer YOUR_JWT_TOKEN</code></p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📋 Quick Start</h2>
+        <div class="description">
+            <ol>
+                <li>Register a user: <code>POST /api/auth/register/</code></li>
+                <li>Login: <code>POST /api/auth/login/</code></li>
+                <li>Use the returned JWT token in Authorization header</li>
+                <li>Upload media: <code>POST /api/media/upload/</code></li>
+                <li>List media: <code>GET /api/media/files/</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📁 File Upload</h2>
+        <div class="description">
+            <p><strong>Supported formats:</strong></p>
+            <ul>
+                <li><strong>Images:</strong> JPEG, PNG, GIF, WebP</li>
+                <li><strong>Audio:</strong> MP3, WAV, OGG, M4A, FLAC</li>
+                <li><strong>Video:</strong> MP4, WebM, AVI, MOV, MKV</li>
+            </ul>
+            <p><strong>Max file size:</strong> 10MB per file</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🔧 Development</h2>
+        <div class="description">
+            <p><strong>Docker:</strong> <code>docker-compose up</code></p>
+            <p><strong>Local:</strong> <code>python manage.py runserver</code></p>
+            <p><strong>Database:</strong> PostgreSQL (Docker) / SQLite (Local)</p>
+        </div>
+    </div>
+
+    <footer style="margin-top: 50px; padding: 20px; background: #f8f9fa; text-align: center; border-radius: 8px;">
+        <p>📧 For Further: Check the project README </p>
+        <p>Best, Mohammed Y.</p>
+    </footer>
+</body>
+</html>

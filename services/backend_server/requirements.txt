@@ -1,0 +1,54 @@
+# Production-ready requirements for Backend Server
+# Core Django
+Django==5.1.1
+djangorestframework==3.15.2
+djangorestframework-simplejwt==5.4.0
+
+# Security & Authentication
+django-cors-headers==4.6.0
+django-ratelimit==4.1.0
+django-password-validators==1.7.3
+django-axes==6.5.0
+
+# Database & Caching
+psycopg2-binary==2.9.10
+dj-database-url==2.2.0
+redis==5.2.0
+django-redis==5.4.0
+
+# Environment & Configuration
+python-decouple==3.8
+django-environ==0.11.2
+
+# Production Server
+gunicorn==23.0.0
+whitenoise==6.7.0
+
+# Monitoring & Logging
+sentry-sdk==2.8.0
+structlog==24.4.0
+
+# File Handling & Storage
+Pillow==11.3.0
+django-storages==1.14.2
+boto3==1.34.0
+
+# Development & Testing
+pytest==8.3.3
+pytest-django==4.9.0
+factory-boy==3.3.0
+coverage==7.6.1
+
+# Code Quality
+black==24.8.0
+flake8==7.1.1
+isort==5.13.2
+pre-commit==4.0.1
+
+# Security
+cryptography==43.0.1
+
+# HTTP Requests
+requests==2.32.3
+drf-spectacular==0.27.1
+drf-spectacular==0.27.1
